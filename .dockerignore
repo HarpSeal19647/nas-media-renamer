@@ -1,0 +1,14 @@
+# 不进镜像构建上下文的文件
+.workbuddy
+data
+*.tar
+*.tar.gz
+build_export.bat
+build_export.sh
+.git
+.venv
+test
+test - 副本
+*.ps1
+修复Windows映像指南.md
+run_local.ps1

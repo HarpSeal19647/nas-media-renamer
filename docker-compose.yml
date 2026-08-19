@@ -1,0 +1,19 @@
+# 常驻服务：每 24 小时扫描一次 /data，把媒体文件规范化重命名并按日期归类。
+# 在极空间 NAS 上：用「镜像导入」载入 .tar 后，创建容器并挂载共享目录到 /data 即可。
+services:
+  media-renamer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nas-media-renamer:latest
+    container_name: media-renamer
+    restart: unless-stopped          # 开机/崩溃后自动恢复
+    environment:
+      - MEDIA_ROOT=/data             # 扫描根目录（即挂载点）
+      - SCAN_INTERVAL_HOURS=24       # 扫描间隔（小时）
+      - MIN_AGE_MINUTES=2            # 跳过近 N 分钟修改的文件（避免重命名写入中的文件）
+      - ORGANIZE_BY_DATE=true        # true=按 年/年-月/年-月-日 归类；false=原地改名、输入输出同目录
+      - TZ=Asia/Shanghai
+    volumes:
+      # 把 NAS 上的媒体共享目录挂到容器 /data，重命名后的文件仍落在同一共享内
+      - ./data:/data

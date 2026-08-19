@@ -1,0 +1,8 @@
+# 媒体文件规范化重命名工具依赖
+
+# 读取图片 EXIF 拍摄时间（jpg/tif/webp 等标准格式）
+pillow>=10.0
+# HEIC / HEIF 支持：注册后 Pillow 才能打开并读取其 EXIF 拍摄时间
+pillow-heif>=0.16
+# RAW（CR2 / NEF / ARW / DNG 等 TIFF 系）拍摄时间直接解析
+exifread>=3.0
